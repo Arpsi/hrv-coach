@@ -5,7 +5,7 @@ This is a private web page showing the last 2–4 weeks (up to 3 months) of:
 - **Overnight HRV** (Garmin's "last night average")
 - **Night heart rate**: resting HR, lowest HR during sleep, average HR during sleep
 - Next to each day: **the average of the previous 7 days** (the day itself isn't included)
-- A status flag when HRV is clearly below baseline or resting HR is clearly above it
+- A status flag (OK / Watch / Alert) when HRV is clearly below baseline or resting HR is clearly above it
 
 It syncs from Garmin Connect automatically every morning and costs nothing to run.
 
@@ -67,12 +67,12 @@ It's the link `setup_local.py` printed:
 
 - **Previous 7-day avg** = the mean of the 7 days *before* that day. It's shown only when at
   least 4 of those 7 nights have data.
-- **Status:** the day's difference from its 7-day average, divided by your normal day-to-day
+- **Status (OK / Watch / Alert):** the day's difference from its 7-day average, divided by your normal day-to-day
   spread (standard deviation over the previous 30 days). HRV counts as worse when lower, resting
   HR when higher.
-  - ✓ Normal
-  - ! Below baseline: more than 1 SD worse
-  - ! Well off baseline: more than 2 SD worse
+  - ✓ OK
+  - ! Watch: more than 1 SD worse
+  - ! Alert: more than 2 SD worse
   - The status shows "–" until there are about 2 weeks of data.
 
 ## When something breaks
