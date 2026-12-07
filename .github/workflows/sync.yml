@@ -1,0 +1,43 @@
+name: Garmin sync
+
+on:
+  schedule:
+    # Morning in Finland (UTC+2/+3): two tries in case the watch synced late
+    - cron: "17 5 * * *"
+    - cron: "17 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garmin-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch from Garmin
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          GARMIN_TOKENS: ${{ secrets.GARMIN_TOKENS }}
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          TZ: Europe/Helsinki
+        run: python scripts/sync.py
+      - name: Commit encrypted data
+        run: |
+          git config user.name "garmin-sync"
+          git config user.email "garmin-sync@users.noreply.github.com"
+          git add docs/data.enc state/tokens.enc
+          git diff --cached --quiet || git commit -m "Daily Garmin sync"
+          git push
