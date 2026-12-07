@@ -44,10 +44,10 @@
 html, body { margin: 0; }
 body.viz-root {
   background: var(--page); color: var(--text-primary);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+main { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; }
 header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 16px; }
 h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
 .sub { color: var(--text-secondary); margin: 0; }
@@ -57,22 +57,25 @@ h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
 .seg button + button { border-left: 1px solid var(--border); }
 .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
 .seg button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+h2.day { font-size: 15px; color: var(--text-secondary); font-weight: 500; margin: 8px 0 8px; }
+.tile .value.st { font-size: 22px; padding: 4px 0 2px; }
+.tile .delta b { color: var(--text-primary); font-weight: 600; }
 .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; }
 .tile { padding: 14px 16px; }
-.tile .label { color: var(--text-secondary); font-size: 12px; }
-.tile .value { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.tile .label { color: var(--text-secondary); font-size: 14px; }
+.tile .value { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
 .tile .value small { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
-.tile .delta { font-size: 12px; color: var(--text-secondary); }
+.tile .delta { font-size: 14px; color: var(--text-secondary); }
 .card { padding: 16px 16px 8px; margin-bottom: 16px; position: relative; }
 .card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.card h2 { font-size: 15px; margin: 0; }
-.legend { display: flex; gap: 16px; color: var(--text-secondary); font-size: 12px; }
+.card h2 { font-size: 17px; margin: 0; }
+.legend { display: flex; gap: 16px; color: var(--text-secondary); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .sw-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--series-1); display: inline-block; }
 .sw-line { width: 16px; height: 2px; background: var(--series-2); display: inline-block; border-radius: 1px; }
 svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
-svg text { fill: var(--text-secondary); font-size: 11px; }
+svg text { fill: var(--text-secondary); font-size: 12px; }
 .grid line { stroke: var(--grid); }
 .tip {
   position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
@@ -83,9 +86,10 @@ svg text { fill: var(--text-secondary); font-size: 11px; }
 .tip .row { display: flex; gap: 12px; justify-content: space-between; }
 .tip .row span:first-child { color: var(--text-secondary); }
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
-th { color: var(--text-secondary); font-weight: 500; font-size: 12px; position: sticky; top: 0; background: var(--surface-1); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.main td:nth-child(2), table.main td:nth-child(4) { font-weight: 600; }
+th, td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 500; font-size: 13px; position: sticky; top: 0; background: var(--surface-1); }
 th:first-child, td:first-child { text-align: left; }
 th.grp { text-align: center; border-bottom: 1px solid var(--border); }
 td.avg { color: var(--text-secondary); }
@@ -96,7 +100,22 @@ td.na { color: var(--text-secondary); }
 .s-warn { color: var(--warning-ink); } .s-warn i { background: var(--warning); color: #3a2a00; }
 .s-crit { color: var(--critical-ink); } .s-crit i { background: var(--critical); }
 .s-none { color: var(--text-secondary); }
+details.card { padding: 14px 16px; }
+details summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+details[open] summary { margin-bottom: 8px; }
+details p { color: var(--text-secondary); font-size: 14px; margin: 6px 0; }
 .note { color: var(--text-secondary); font-size: 12px; margin: 8px 0 0; }
+@media (max-width: 600px) {
+  main { padding: 16px 10px 40px; }
+  .card { padding: 14px 10px 6px; }
+  .tile .value { font-size: 30px; }
+  table { font-size: 14px; }
+  th, td { padding: 8px 4px; }
+  th { font-size: 12px; }
+  .wide { display: none; }
+  .status .txt { display: none; }
+}
+@media (min-width: 601px) { .narrow { display: none; } }
 .msg { max-width: 520px; margin: 80px auto; text-align: center; color: var(--text-secondary); }
 .msg h1 { color: var(--text-primary); }
 </style>
@@ -109,12 +128,7 @@ td.na { color: var(--text-secondary); }
 const $app = document.getElementById("app");
 const fail = (title, text) => { $app.innerHTML = `<div class="msg"><h1>${title}</h1><p>${text}</p></div>`; };
 
-const HR = {
-  rhr: { label: "Resting HR", short: "Resting" },
-  sleep_min: { label: "Lowest HR during sleep", short: "Sleep lowest" },
-  sleep_avg: { label: "Average HR during sleep", short: "Sleep avg" },
-};
-const state = { range: 28, hr: "rhr" };
+const state = { range: 28 };
 
 function b64u(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); s += "=".repeat((4 - s.length % 4) % 4); return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
 function b64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -160,14 +174,14 @@ function status(days, date) {
     if (typeof v !== "number" || a == null || !s) return;
     const dev = dir * (v - a) / s; // positive = worse
     z = Math.max(z ?? -Infinity, dev);
-    if (dev >= 1) reasons.push(`${name} ${v > a ? "+" : ""}${(v - a).toFixed(0)} ${unit} vs 7-day avg`);
+    if (dev >= 1) reasons.push(`${name} ${Math.abs(Math.round(v - a))} ${unit} ${v > a ? "above" : "below"} avg`);
   };
   check("hrv", -1, "HRV", "ms");
   check("rhr", 1, "Resting HR", "bpm");
   if (z == null) return { cls: "s-none", icon: "", text: "–", reasons };
-  if (z >= 2) return { cls: "s-crit", icon: "!", text: "Well off baseline", reasons };
-  if (z >= 1) return { cls: "s-warn", icon: "!", text: "Below baseline", reasons };
-  return { cls: "s-good", icon: "✓", text: "Normal", reasons };
+  if (z >= 2) return { cls: "s-crit", icon: "!", text: "Alert", reasons };
+  if (z >= 1) return { cls: "s-warn", icon: "!", text: "Watch", reasons };
+  return { cls: "s-good", icon: "✓", text: "OK", reasons };
 }
 
 // ---------- rendering ----------
@@ -183,7 +197,7 @@ function niceTicks(lo, hi, n = 4) {
 }
 
 function chart(card, dates, days, metric, unit, name) {
-  const W = Math.max(300, Math.round(card.clientWidth - 32)), H = W < 600 ? 200 : 260, m = { l: 34, r: 10, t: 12, b: 28 };
+  const W = Math.max(300, Math.round(card.clientWidth - 32)), H = W < 600 ? 200 : 230, m = { l: 34, r: 10, t: 12, b: 28 };
   const pts = dates.map(d => ({ d, v: days[d]?.[metric], a: prev7(days, d, metric) }));
   const all = pts.flatMap(p => [p.v, p.a]).filter(v => typeof v === "number");
   const svgEl = card.querySelector("svg"), tip = card.querySelector(".tip");
@@ -215,8 +229,8 @@ function chart(card, dates, days, metric, unit, name) {
     const p = pts[i], diff = (typeof p.v === "number" && p.a != null) ? p.v - p.a : null;
     xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("opacity", 1);
     tip.innerHTML = `<b>${dayLabel(p.d)}</b>
-      <div class="row"><span>${name}</span><span>${fmt(p.v)} ${unit}</span></div>
-      <div class="row"><span>Prev. 7-day avg</span><span>${fmt(p.a)} ${unit}</span></div>
+      <div class="row"><span>${name}</span><span>${typeof p.v === "number" ? fmt(p.v) + " " + unit : "no data"}</span></div>
+      <div class="row"><span>7-day avg</span><span>${p.a == null ? "–" : fmt(p.a) + " " + unit}</span></div>
       <div class="row"><span>Difference</span><span>${diff == null ? "–" : (diff > 0 ? "+" : "") + diff.toFixed(0) + " " + unit}</span></div>`;
     tip.style.display = "block";
     const cr = card.getBoundingClientRect(), tx = r.left - cr.left + x(i) / W * r.width;
@@ -233,64 +247,73 @@ function render(data) {
   if (!keys.length) return fail("No data yet", "The sync ran but Garmin returned nothing yet.");
   const end = keys[keys.length - 1];
   const dates = []; for (let i = state.range - 1; i >= 0; i--) dates.push(addDays(end, -i));
-  const updated = data.updated ? new Date(data.updated).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "–";
-
-  const tile = (label, metric, unit, better) => {
-    const v = days[end]?.[metric], a = prev7(days, end, metric);
-    const diff = (typeof v === "number" && a != null) ? v - a : null;
-    return `<div class="tile"><div class="label">${label} · ${shortLabel(end)}</div>
-      <div class="value">${fmt(v)} <small>${unit}</small></div>
-      <div class="delta">Prev. 7-day avg ${fmt(a)} ${unit}${diff == null ? "" : ` · ${diff > 0 ? "+" : ""}${diff.toFixed(0)}`}</div></div>`;
-  };
+  const updated = data.updated ? new Date(data.updated).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–";
   const st = status(days, end);
+  const badge = (s, small) => s.icon ? `<span class="status ${s.cls}"><i>${s.icon}</i><span class="${small ? "txt" : ""}">${s.text}</span></span>` : `<span class="status s-none">–</span>`;
+
+  const big = (label, metric, unit) => {
+    const v = days[end]?.[metric], a = prev7(days, end, metric);
+    const diff = (typeof v === "number" && a != null) ? Math.round(v - a) : null;
+    const dtxt = diff == null ? "" : diff === 0 ? "same as 7-day avg" : `${Math.abs(diff)} ${diff > 0 ? "above" : "below"} 7-day avg`;
+    return `<div class="tile"><div class="label">${label}</div>
+      <div class="value">${fmt(v)} <small>${unit}</small></div>
+      <div class="delta">7-day avg <b>${fmt(a)}</b>${dtxt ? ` · ${dtxt}` : ""}</div></div>`;
+  };
+  const cell = (d, k) => `<td>${fmt(days[d]?.[k])}</td><td class="avg">${fmt(prev7(days, d, k))}</td>`;
+  const rows = [...dates].reverse();
 
   $app.innerHTML = `
   <header>
-    <div><h1>HRV &amp; night heart rate</h1><p class="sub">Garmin overnight data · last synced ${updated}</p></div>
-    <div class="controls"><div class="seg" id="range">${[14, 28, 56, 90].map(n => `<button aria-pressed="${n === state.range}" data-n="${n}">${n === 14 ? "2 wk" : n === 28 ? "4 wk" : n === 56 ? "8 wk" : "3 mo"}</button>`).join("")}</div></div>
+    <div><h1>HRV &amp; night heart rate</h1><p class="sub">Updated ${updated}</p></div>
+    <div class="seg" id="range">${[14, 28].map(n => `<button aria-pressed="${n === state.range}" data-n="${n}">${n / 7} weeks</button>`).join("")}</div>
   </header>
+
+  <h2 class="day">Last night · ${dayLabel(end)}</h2>
   <section class="tiles">
-    ${tile("Overnight HRV", "hrv", "ms")}
-    ${tile("Resting HR", "rhr", "bpm")}
-    ${tile("Lowest HR in sleep", "sleep_min", "bpm")}
-    <div class="tile"><div class="label">Status · ${shortLabel(end)}</div>
-      <div class="value" style="font-size:18px;padding-top:6px"><span class="status ${st.cls}">${st.icon ? `<i>${st.icon}</i>` : ""}${st.text}</span></div>
-      <div class="delta">${st.reasons.join(" · ") || "HRV and resting HR within normal range"}</div></div>
+    ${big("HRV", "hrv", "ms")}
+    ${big("Resting heart rate", "rhr", "bpm")}
+    <div class="tile"><div class="label">Status</div>
+      <div class="value st">${badge(st)}</div>
+      <div class="delta">${st.reasons.join(" · ") || (st.icon ? "Both within normal range" : "Needs ~2 weeks of data")}</div></div>
   </section>
+
   <section class="card" id="c-hrv">
-    <div class="card-head"><h2>Overnight HRV (ms)</h2>
-      <div class="legend"><span><i class="sw-dot"></i>Daily</span><span><i class="sw-line"></i>Previous 7-day avg</span></div></div>
-    <svg role="img" aria-label="Overnight HRV per day with previous 7-day average"></svg><div class="tip"></div>
+    <div class="card-head"><h2>HRV (ms)</h2>
+      <div class="legend"><span><i class="sw-dot"></i>Each night</span><span><i class="sw-line"></i>7-day avg</span></div></div>
+    <svg role="img" aria-label="HRV each night with 7-day average"></svg><div class="tip"></div>
   </section>
   <section class="card" id="c-hr">
-    <div class="card-head"><h2>Night heart rate (bpm)</h2>
-      <div class="seg" id="hrsel">${Object.entries(HR).map(([k, o]) => `<button aria-pressed="${k === state.hr}" data-k="${k}">${o.short}</button>`).join("")}</div>
-      <div class="legend"><span><i class="sw-dot"></i>Daily</span><span><i class="sw-line"></i>Previous 7-day avg</span></div></div>
-    <svg role="img" aria-label="Night heart rate per day with previous 7-day average"></svg><div class="tip"></div>
+    <div class="card-head"><h2>Resting heart rate (bpm)</h2>
+      <div class="legend"><span><i class="sw-dot"></i>Each night</span><span><i class="sw-line"></i>7-day avg</span></div></div>
+    <svg role="img" aria-label="Resting heart rate each night with 7-day average"></svg><div class="tip"></div>
   </section>
+
   <section class="card">
-    <div class="card-head"><h2>Daily values</h2></div>
-    <div class="table-wrap"><table>
-      <thead>
-        <tr><th></th><th class="grp" colspan="2">HRV (ms)</th><th class="grp" colspan="2">Resting HR</th><th class="grp" colspan="2">Sleep lowest HR</th><th class="grp" colspan="2">Sleep avg HR</th><th></th></tr>
-        <tr><th>Date</th>${"<th>Day</th><th>7-day avg</th>".repeat(4)}<th>Status</th></tr>
-      </thead>
-      <tbody>${[...dates].reverse().map(d => {
-        const r = days[d] || {}, s = status(days, d);
-        const cell = (k, dp) => `<td class="${typeof r[k] === "number" ? "" : "na"}">${fmt(r[k], dp)}</td><td class="avg">${fmt(prev7(days, d, k), 0)}</td>`;
-        return `<tr><td>${dayLabel(d)}</td>${cell("hrv", 0)}${cell("rhr", 0)}${cell("sleep_min", 0)}${cell("sleep_avg", 0)}
-          <td title="${s.reasons.join("; ")}"><span class="status ${s.cls}">${s.icon ? `<i>${s.icon}</i>` : ""}${s.text}</span></td></tr>`;
-      }).join("")}</tbody>
+    <div class="card-head"><h2>Day by day</h2></div>
+    <div class="table-wrap"><table class="main">
+      <thead><tr><th>Date</th><th>HRV</th><th>7-day avg</th><th>Rest<span class="wide">ing</span> HR</th><th>7-day avg</th><th>Status</th></tr></thead>
+      <tbody>${rows.map(d => `<tr><td><span class="wide">${dayLabel(d)}</span><span class="narrow">${shortLabel(d)}</span></td>${cell(d, "hrv")}${cell(d, "rhr")}<td title="${status(days, d).reasons.join("; ")}">${badge(status(days, d), true)}</td></tr>`).join("")}</tbody>
     </table></div>
-    <p class="note"><b>7-day avg</b> = mean of the 7 days <i>before</i> that day (that day not included; needs ≥4 of 7 nights).
-    <b>Status</b> compares HRV and resting HR against that average, scaled by your normal day-to-day spread over the previous 30 days:
-    <span class="status s-warn"><i>!</i>Below baseline</span> = more than 1 SD worse, <span class="status s-crit"><i>!</i>Well off baseline</span> = more than 2 SD worse. Shows "–" until there's about 2 weeks of history.</p>
-  </section>`;
+  </section>
+
+  <details class="card">
+    <summary>Sleep heart rate (lowest &amp; average)</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Lowest</th><th>7-day avg</th><th>Average</th><th>7-day avg</th></tr></thead>
+      <tbody>${rows.map(d => `<tr><td><span class="wide">${dayLabel(d)}</span><span class="narrow">${shortLabel(d)}</span></td>${cell(d, "sleep_min")}${cell(d, "sleep_avg")}</tr>`).join("")}</tbody>
+    </table></div>
+  </details>
+
+  <details class="card">
+    <summary>How it's calculated</summary>
+    <p><b>7-day avg</b> = average of the 7 nights <i>before</i> that day (the day itself not included).</p>
+    <p><b>Status</b> compares the night with its 7-day avg, relative to normal day-to-day variation (last 30 days):</p>
+    <p><span class="status s-good"><i>✓</i>OK</span> &nbsp; <span class="status s-warn"><i>!</i>Watch</span> HRV clearly lower or resting HR clearly higher (&gt;1 SD) &nbsp; <span class="status s-crit"><i>!</i>Alert</span> well off (&gt;2 SD)</p>
+  </details>`;
 
   chart(document.getElementById("c-hrv"), dates, days, "hrv", "ms", "HRV");
-  chart(document.getElementById("c-hr"), dates, days, state.hr, "bpm", HR[state.hr].label);
+  chart(document.getElementById("c-hr"), dates, days, "rhr", "bpm", "Resting HR");
   document.getElementById("range").onclick = e => { const n = +e.target.dataset.n; if (n) { state.range = n; render(data); } };
-  document.getElementById("hrsel").onclick = e => { const k = e.target.dataset.k; if (k) { state.hr = k; render(data); } };
 }
 
 load().then(d => { if (!d) return; render(d); let t, w = innerWidth; addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => render(d), 150); }); });
