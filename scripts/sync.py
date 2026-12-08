@@ -54,9 +54,11 @@ def login(token_key):
             g.login()
         else:
             raise
-    # Save the (possibly refreshed) token so the next run keeps working.
-    TOKEN_FILE.parent.mkdir(exist_ok=True)
-    TOKEN_FILE.write_text(encrypt({"tokens": g.client.dumps()}, token_key))
+    # Save the token only if it changed (refreshed), so hourly runs don't create empty commits.
+    new_tokens = g.client.dumps()
+    if new_tokens != tokens:
+        TOKEN_FILE.parent.mkdir(exist_ok=True)
+        TOKEN_FILE.write_text(encrypt({"tokens": new_tokens}, token_key))
     return g
 
 
@@ -131,6 +133,9 @@ def main():
             changed += 1
         time.sleep(0.4)
 
+    if changed == 0 and DATA_FILE.exists():
+        print("No new data from Garmin yet. Nothing to update.")
+        return
     history["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     DATA_FILE.parent.mkdir(exist_ok=True)
     DATA_FILE.write_text(encrypt(history, data_key))

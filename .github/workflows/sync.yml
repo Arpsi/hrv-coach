@@ -2,9 +2,9 @@ name: Garmin sync
 
 on:
   schedule:
-    # Morning in Finland (UTC+2/+3): two tries in case the watch synced late
-    - cron: "17 5 * * *"
-    - cron: "17 8 * * *"
+    # Every hour from ~06:00 to 23:00 Finnish time. GitHub's timer often skips or delays runs,
+    # and the watch may sync late, so it keeps checking. Runs with no new data change nothing.
+    - cron: "17 4-21 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -39,6 +39,7 @@ jobs:
         run: |
           git config user.name "garmin-sync"
           git config user.email "garmin-sync@users.noreply.github.com"
-          git add docs/data.enc state/tokens.enc
-          git diff --cached --quiet || git commit -m "Daily Garmin sync"
-          git push
+          git add -A docs state
+          git diff --cached --quiet && exit 0
+          git commit -m "Garmin sync"
+          git pull --rebase -q && git push
