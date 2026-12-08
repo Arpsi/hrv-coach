@@ -21,8 +21,10 @@ Your Garmin login token is encrypted with a separate key that's never shared wit
 Open **Terminal** on your Mac and paste this one line:
 
 ```bash
-git clone https://github.com/Arpsi/hrv-coach.git && cd hrv-coach && python3 -m venv .venv && source .venv/bin/activate && pip install -q -r requirements.txt && python3 scripts/setup_local.py
+git clone https://github.com/Arpsi/hrv-coach.git && cd hrv-coach && curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv run --python 3.12 --with-requirements requirements.txt scripts/setup_local.py
 ```
+(This uses `uv`, which downloads Python 3.12 on its own. The Garmin library needs Python 3.12 or
+newer, and macOS ships with 3.9.)
 
 Log in with your Garmin email and password (plus the code, if Garmin sends one). Then follow
 the three steps it prints:
