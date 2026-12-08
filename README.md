@@ -16,50 +16,22 @@ Your Garmin login token is encrypted with a separate key that's never shared wit
 
 ---
 
-## Setup (about 15 minutes, one time)
+## Setup (one time, about 5 minutes)
 
-### 1. Put this folder on GitHub
-Create a new **public** repo on github.com (e.g. `hrv-coach`) with no README. Then on your Mac,
-in this folder:
+Open **Terminal** on your Mac and paste this one line:
 
 ```bash
-git remote add origin https://github.com/<your-username>/hrv-coach.git
-```
-```bash
-git push -u origin main
+git clone https://github.com/Arpsi/hrv-coach.git && cd hrv-coach && python3 -m venv .venv && source .venv/bin/activate && pip install -q -r requirements.txt && python3 scripts/setup_local.py
 ```
 
-### 2. Log in to Garmin once on your Mac
-```bash
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-```
-```bash
-python3 scripts/setup_local.py
-```
-The script asks for your Garmin email, your password (hidden as you type) and, if your account
-uses two-step login, the code Garmin sends you. It then prints **three secrets** and **your
-coach's link**. Your password isn't saved anywhere.
+Log in with your Garmin email and password (plus the code, if Garmin sends one). Then follow
+the three steps it prints:
 
-### 3. Add the secrets on GitHub
-In the repo, go to **Settings → Secrets and variables → Actions → New repository secret** and add
-each one exactly as printed:
+- **A.** Add **one** GitHub secret called `SETUP`.
+- **B.** Turn on GitHub Pages (main, /docs).
+- **C.** Optional: run the first sync now instead of waiting for the next morning.
 
-| Name | What it is |
-|---|---|
-| `GARMIN_TOKENS` | Garmin login token (not your password) |
-| `DATA_KEY` | key that unlocks the data (it's also in the coach's link) |
-| `TOKEN_KEY` | key for the stored Garmin token (never share it) |
-
-### 4. Turn on the web page
-**Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/docs` → Save.**
-
-### 5. Run the first sync
-**Actions → Garmin sync → Run workflow.** The first run pulls the last 90 days (it takes about
-a minute). After that, the sync runs every morning at about 07:17 and 10:17 Finnish time.
-
-### 6. Send the link to your coach
-It's the link `setup_local.py` printed:
-`https://<your-username>.github.io/hrv-coach/#<DATA_KEY>`
+At the end it prints your coach's link: `https://arpsi.github.io/hrv-coach/#…`
 
 ---
 
@@ -78,9 +50,8 @@ It's the link `setup_local.py` printed:
 ## When something breaks
 
 - **The sync fails with a login error:** Garmin has invalidated the token. Run
-  `python3 scripts/setup_local.py` again and update `GARMIN_TOKENS` on GitHub. Then delete
-  `state/tokens.enc` in the repo so the new token gets used. Keep `DATA_KEY` and `TOKEN_KEY`
-  the same, so the coach's link keeps working.
+  `python3 scripts/setup_local.py` again, replace the `SETUP` secret, delete `docs/data.enc`
+  and `state/tokens.enc`, and send the coach the new link it prints.
 - **The sync stops working completely:** this uses the unofficial
   [`garminconnect`](https://github.com/cyberjunky/python-garminconnect) library, and Garmin
   sometimes changes things. Raise the version in `requirements.txt` and re-run.

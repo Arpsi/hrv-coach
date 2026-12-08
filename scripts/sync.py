@@ -1,6 +1,7 @@
 """Daily sync: Garmin -> encrypted docs/data.enc (served by GitHub Pages).
 
 Env (GitHub secrets):
+  SETUP          one value from setup_local.py containing the three below
   DATA_KEY       key that encrypts the data; also in the coach's link
   TOKEN_KEY      separate key for the stored Garmin login token (never shared)
   GARMIN_TOKENS  initial login token from setup_local.py (used until state/tokens.enc exists)
@@ -93,7 +94,20 @@ def fetch_day(g, day):
     return out
 
 
+def unpack_setup():
+    """SETUP secret = one base64 blob from setup_local.py holding all three values."""
+    blob = env("SETUP")
+    if not blob:
+        return
+    import base64, json
+    d = json.loads(base64.b64decode(blob.strip()))
+    for k in ("DATA_KEY", "TOKEN_KEY", "GARMIN_TOKENS"):
+        if d.get(k) and not os.environ.get(k, "").strip():
+            os.environ[k] = d[k]
+
+
 def main():
+    unpack_setup()
     data_key = env("DATA_KEY", required=True)
     token_key = env("TOKEN_KEY", required=True)
 
